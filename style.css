@@ -1,0 +1,105 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f0;
+  color: #2c2c2c;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+header {
+  text-align: center;
+  padding: 40px 4vw 20px;
+}
+
+header h1 {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #2c2c2c;
+}
+
+header p {
+  margin-top: 8px;
+  color: #777;
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+}
+
+.timeline-container {
+  position: relative;
+  width: 100%;
+  padding: 20px 4vw 60px;
+}
+
+.era-bar {
+  display: flex;
+  height: clamp(36px, 4vw, 48px);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.era-bar:hover {
+  transform: scaleY(1.35);
+  z-index: 10;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+}
+
+.era-segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.55rem, 1vw, 0.8rem);
+  font-weight: 600;
+  color: rgba(0,0,0,0.7);
+  text-shadow: 0 1px 3px rgba(255,255,255,0.4);
+  transition: filter 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+
+.era-segment:hover {
+  filter: brightness(0.92);
+}
+
+.time-axis {
+  position: relative;
+  height: 60px;
+  margin-top: 16px;
+  border-top: 2px solid #ccc;
+}
+
+.time-tick {
+  position: absolute;
+  top: 12px;
+  transform: translateX(-50%);
+  font-size: clamp(0.55rem, 0.8vw, 0.72rem);
+  color: #888;
+  cursor: pointer;
+  text-align: center;
+}
+
+.time-tick::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 18px;
+  background: #bbb;
+}
+
+.time-tick:hover {
+  color: #555;
+}
