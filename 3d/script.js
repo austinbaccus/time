@@ -2,6 +2,7 @@ import { StarsLayer } from './layers/layer_stars.js';
 import { CloudsLayer } from './layers/layer_clouds.js';
 import { SphereLayer } from './layers/layer_sphere.js';
 import { LightingLayer } from './layers/layer_lighting.js';
+import { TerrainLayer } from './layers/layer_terrain.js';
 
 // Scene setup
 const canvas = document.getElementById('canvas');
@@ -17,6 +18,8 @@ camera.position.z = 3;
 scene.add(StarsLayer(scene));
 const sphere = SphereLayer(scene);
 scene.add(sphere);
+const terrain = TerrainLayer(scene);
+scene.add(terrain);
 const clouds = CloudsLayer(scene);
 scene.add(clouds);
 LightingLayer(scene);
@@ -87,7 +90,10 @@ function animate() {
   
   sphere.rotation.y = targetRotationY;
   sphere.rotation.x = targetRotationX;
-  
+
+  terrain.rotation.y = targetRotationY;
+  terrain.rotation.x = targetRotationX;
+
   clouds.rotation.y = targetRotationY + time * 0.02;
   clouds.rotation.x = targetRotationX;
   
