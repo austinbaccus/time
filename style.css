@@ -103,3 +103,39 @@ header p {
 .time-tick:hover {
   color: #555;
 }
+
+.species-container {
+  padding: 30px 4vw 20px;
+}
+
+.species-row {
+  position: relative;
+  width: 100%;
+  height: 28px;
+}
+
+.species-bar {
+  position: absolute;
+  height: 20px;
+  border-radius: 3px;
+  top: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+
+.species-bar:hover {
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+.species-bar-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-weight: 600;
+  color: rgba(0,0,0,0.6);
+  white-space: nowrap;
+  pointer-events: none;
+}
