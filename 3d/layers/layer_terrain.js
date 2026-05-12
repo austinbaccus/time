@@ -16,16 +16,23 @@ export function TerrainLayer(scene) {
   });
   const mesh = new THREE.Mesh(geometry, material);
 
-  fetchCoastlines(0).then(geojson => {
+  let currentRequest = 0;
+
+  mesh.setTime = async function (timeInMa) {
+    const requestId = ++currentRequest;
+    const geojson = await fetchCoastlines(timeInMa);
+    if (requestId !== currentRequest) return;
     drawCoastlines(ctx, geojson, canvasSize);
     texture.needsUpdate = true;
-  });
+  };
+
+  mesh.setTime(0);
 
   return mesh;
 }
 
 async function fetchCoastlines(timeInMa) {
-  const url = `https://gws.gplates.org/reconstruct/coastlines/?time=${timeInMa}&model=ZAHIROVIC2022`;
+  const url = `http://192.168.0.77:18000/reconstruct/coastlines/?time=${timeInMa}&model=ZAHIROVIC2022`;
   const response = await fetch(url);
   return response.json();
 }

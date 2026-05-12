@@ -9,6 +9,13 @@
 <body>
 <canvas id="canvas"></canvas>
 <div id="info">Click and drag to rotate</div>
+<div id="pole-north" class="pole-label">N</div>
+<div id="pole-south" class="pole-label">S</div>
+<div id="timeline">
+  <button id="pause-btn">⏸</button>
+  <input type="range" id="time-slider" min="0" max="410" value="0" step="1">
+  <span id="time-label">0 Ma</span>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="module" src="script.js"></script>
 </body>

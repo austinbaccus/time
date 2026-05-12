@@ -77,6 +77,45 @@ canvas.addEventListener('touchend', () => {
   isDragging = false;
 });
 
+// Timeline slider
+const timeSlider = document.getElementById('time-slider');
+const timeLabel = document.getElementById('time-label');
+const pauseBtn = document.getElementById('pause-btn');
+let paused = false;
+
+timeSlider.addEventListener('input', () => {
+  const ma = parseInt(timeSlider.value);
+  timeLabel.textContent = `${ma} Ma`;
+  terrain.setTime(ma);
+});
+
+pauseBtn.addEventListener('click', () => {
+  paused = !paused;
+  pauseBtn.textContent = paused ? '▶' : '⏸';
+});
+
+// Pole labels
+const poleNorth = document.getElementById('pole-north');
+const poleSouth = document.getElementById('pole-south');
+const northPos = new THREE.Vector3(0, 1.05, 0);
+const southPos = new THREE.Vector3(0, -1.05, 0);
+
+function updatePoleLabels() {
+  const euler = new THREE.Euler(targetRotationX, targetRotationY, 0);
+  const matrix = new THREE.Matrix4().makeRotationFromEuler(euler);
+
+  for (const [basePos, el] of [[northPos, poleNorth], [southPos, poleSouth]]) {
+    const pos = basePos.clone().applyMatrix4(matrix);
+    const projected = pos.clone().project(camera);
+    const x = (projected.x * 0.5 + 0.5) * window.innerWidth;
+    const y = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+    const isBehind = pos.z < 0;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.opacity = isBehind ? '0' : '0.8';
+  }
+}
+
 // Animation
 let time = 0;
 
@@ -84,7 +123,7 @@ function animate() {
   requestAnimationFrame(animate);
   time += 0.01;
   
-  if (!isDragging) {
+  if (!isDragging && !paused) {
     targetRotationY += autoRotateSpeed;
   }
   
@@ -97,6 +136,7 @@ function animate() {
   clouds.rotation.y = targetRotationY + time * 0.02;
   clouds.rotation.x = targetRotationX;
   
+  updatePoleLabels();
   renderer.render(scene, camera);
 }
 
